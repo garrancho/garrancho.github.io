@@ -5,7 +5,7 @@ const messageEl = document.getElementById('message');
 const timerEl = document.getElementById('timer');
 const difficultyEl = document.getElementById('difficulty');
 
-const APP_VERSION = 'v5';
+const APP_VERSION = 'v6';
 const REMOVED = { easy: 36, medium: 46, hard: 54 };
 const STORAGE_KEY = 'sudoku-save-v1';
 
