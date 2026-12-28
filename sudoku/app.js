@@ -5,6 +5,7 @@ const messageEl = document.getElementById('message');
 const timerEl = document.getElementById('timer');
 const difficultyEl = document.getElementById('difficulty');
 
+const APP_VERSION = 'v5';
 const REMOVED = { easy: 36, medium: 46, hard: 54 };
 const STORAGE_KEY = 'sudoku-save-v1';
 
@@ -233,6 +234,8 @@ document.addEventListener('keydown', e => {
   if (e.key >= '1' && e.key <= '9') placeNumber(Number(e.key));
   if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') erase();
 });
+
+document.getElementById('version').textContent = APP_VERSION;
 
 buildBoard();
 if (!load()) newGame();

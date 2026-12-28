@@ -65,6 +65,14 @@ header h1 {
   text-align: center;
 }
 
+.version {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #ffd60a;
+  vertical-align: super;
+  margin-left: 4px;
+}
+
 .toolbar {
   display: flex;
   gap: 8px;
