@@ -29,21 +29,25 @@
     </div>
   </header>
 
-  <div id="board" class="board" role="grid" aria-label="Sudoku board"></div>
   <p id="message" class="message" role="status"></p>
 
-  <div class="pad" aria-label="Number pad">
-    <button class="num" data-n="1">1</button>
-    <button class="num" data-n="2">2</button>
-    <button class="num" data-n="3">3</button>
-    <button class="num" data-n="4">4</button>
-    <button class="num" data-n="5">5</button>
-    <button class="num" data-n="6">6</button>
-    <button class="num" data-n="7">7</button>
-    <button class="num" data-n="8">8</button>
-    <button class="num" data-n="9">9</button>
-    <button id="erase" type="button" aria-label="Erase">⌫</button>
-    <button id="hint" type="button">Hint</button>
+  <div class="layout">
+    <div id="board" class="board" role="grid" aria-label="Sudoku board"></div>
+    <div class="side">
+      <div class="pad" aria-label="Number pad">
+        <button class="num" data-n="1">1</button>
+        <button class="num" data-n="2">2</button>
+        <button class="num" data-n="3">3</button>
+        <button class="num" data-n="4">4</button>
+        <button class="num" data-n="5">5</button>
+        <button class="num" data-n="6">6</button>
+        <button class="num" data-n="7">7</button>
+        <button class="num" data-n="8">8</button>
+        <button class="num" data-n="9">9</button>
+        <button id="erase" class="num" data-n="0" type="button" aria-label="Erase">0</button>
+        <button id="hint" type="button">Hint</button>
+      </div>
+    </div>
   </div>
 </main>
 <script src="app.js"></script>
