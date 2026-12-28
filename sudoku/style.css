@@ -1,0 +1,118 @@
+:root {
+  --bg: #1c1c1e;
+  --panel: #2c2c2e;
+  --cell: #ffffff;
+  --given: #1c1c1e;
+  --user: #0a84ff;
+  --selected: #ffd60a;
+  --related: #d1e7ff;
+  --same: #ffe08a;
+  --error: #ff453a;
+  --grid-line: #c7c7cc;
+  --grid-thick: #1c1c1e;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: #fff;
+  font-family: -apple-system, system-ui, sans-serif;
+  min-height: 100%;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom) 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+header h1 {
+  font-size: 1.6rem;
+  margin: 8px 0;
+  text-align: center;
+}
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.toolbar select, .toolbar button {
+  background: var(--panel);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 1rem;
+}
+
+.timer { font-variant-numeric: tabular-nums; opacity: 0.8; }
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  aspect-ratio: 1;
+  background: var(--grid-thick);
+  border: 2px solid var(--grid-thick);
+  border-radius: 8px;
+  overflow: hidden;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.cell {
+  background: var(--cell);
+  border-right: 1px solid var(--grid-line);
+  border-bottom: 1px solid var(--grid-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1.1rem, 5.5vw, 1.6rem);
+  cursor: pointer;
+  color: var(--user);
+}
+
+.cell:nth-child(3n) { border-right: 2px solid var(--grid-thick); }
+.cell:nth-child(9n) { border-right: none; }
+.cell:nth-child(n+19):nth-child(-n+27),
+.cell:nth-child(n+46):nth-child(-n+54) { border-bottom: 2px solid var(--grid-thick); }
+.cell:nth-child(n+73) { border-bottom: none; }
+
+.cell.given { color: var(--given); font-weight: 700; }
+.cell.selected { background: var(--selected); }
+.cell.related { background: var(--related); }
+.cell.same { background: var(--same); }
+.cell.error { color: var(--error); }
+
+.message {
+  min-height: 1.4em;
+  text-align: center;
+  margin: 0;
+  color: #ffd60a;
+  font-weight: 600;
+}
+
+.pad {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.pad button {
+  background: var(--panel);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 0;
+  font-size: 1.3rem;
+}
+
+.pad button:active { background: #3a3a3c; }
